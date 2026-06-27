@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block body %}
+<h2 class="fw-bold mb-1 text-white">Ringkasan Eksekutif Makro Indonesia</h2>
+<p class="text-muted small mb-4">Konsolidasi Data Pengawasan Lapangan 38 Provinsi Kontemporer</p>
+<div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="metric-box border-start border-primary border-4"><span class="custom-card-title">Volume Berita</span><h3 class="fw-bold mt-2 text-white">{{ kpis.total }}</h3></div></div>
+    <div class="col-md-2"><div class="metric-box border-start border-warning border-4"><span class="custom-card-title">Indeks Gizi Nasional</span><h3 class="fw-bold mt-2 text-warning">{{ kpis.avg_satisfaction }}%</h3></div></div>
+    <div class="col-md-3"><div class="metric-box border-start border-info border-4"><span class="custom-card-title">Berat Porsi Rata-Rata</span><h3 class="fw-bold mt-2 text-info">{{ kpis.avg_portion }} gr</h3></div></div>
+    <div class="col-md-3"><div class="metric-box border-start border-success border-4"><span class="custom-card-title">Alokasi Biaya Satuan</span><h3 class="fw-bold mt-2 text-success">Rp {{ "{:,}".format(kpis.avg_cost) }}</h3></div></div>
+    <div class="col-md-2"><div class="metric-box border-start border-danger border-4"><span class="custom-card-title">Delay Logistik</span><h3 class="fw-bold mt-2 text-danger">{{ kpis.avg_delay }} mnt</h3></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-md-6"><div class="chart-box" id="chart-pie"></div></div>
+    <div class="col-md-6"><div class="chart-box" id="chart-hist"></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block body %}
+<h3 class="fw-bold mb-1"><i class="fa-solid fa-sliders text-info me-2"></i>Auditor Logistik Interaktif Wilayah</h3>
+<p class="text-muted small mb-4">Kontrol Kontinjensi Operasional Wilayah Kerja Se-Indonesia</p>
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="metric-box">
+            <div class="mb-4">
+                <label class="form-label font-monospace text-muted small">PILIH PROVINSI SASARAN AUDIT:</label>
+                <select id="audit-provinsi" class="form-select bg-dark text-white border-secondary" onchange="jalankanSimulasiNasional()">
+                    {% for prov in provinsi_list %}
+                    <option value="{{ prov }}">{{ prov }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <hr class="border-secondary">
+            <div class="mb-3">
+                <label class="form-label d-flex justify-content-between small">Simulasi Porsi: <span id="lbl-p" class="text-info fw-bold">300 gr</span></label>
+                <input type="range" id="audit-p" min="150" max="450" value="300" class="w-100" oninput="jalankanSimulasiNasional()">
+            </div>
+            <div class="mb-3">
+                <label class="form-label d-flex justify-content-between small">Simulasi Mutu Gizi: <span id="lbl-m" class="text-warning fw-bold">75%</span></label>
+                <input type="range" id="audit-m" min="5" max="100" value="75" class="w-100" oninput="jalankanSimulasiNasional()">
+            </div>
+            <div class="mb-3">
+                <label class="form-label d-flex justify-content-between small">Keterlambatan Kurir: <span id="lbl-w" class="text-danger fw-bold">20 mnt</span></label>
+                <input type="range" id="audit-w" min="0" max="120" value="20" class="w-100" oninput="jalankanSimulasiNasional()">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="metric-box text-center d-flex flex-column justify-content-center align-items-center" style="min-height: 380px;">
+            <span class="custom-card-title">STATUS VALIDASI ANOMALi GEO-SPASIAL</span>
+            <h3 id="audit-status-output" class="fw-bold my-4 text-warning">MEMBACA PARAMETER...</h3>
+            <div class="badge bg-dark border border-secondary text-white-50 p-3 fs-6">
+                Total Rekor Kasus di Wilayah Ini: <span id="lbl-total-prov" class="text-white fw-bold">-</span> Berita
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

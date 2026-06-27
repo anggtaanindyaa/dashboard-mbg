@@ -1,0 +1,135 @@
+/* static/css/style.css */
+
+/* --- CORE STYLE ENTERPRISE DASHBOARD (LIGHT GREY THEME) --- */
+:root { 
+    --bg-primary: #f1f5f9;      /* Abu-abu sangat muda untuk latar belakang utama */
+    --bg-secondary: #ffffff;    /* Putih bersih untuk card metrik dan sidebar */
+    --border-color: #cbd5e1;    /* Garis pembatas abu-abu semi-kontras */
+    --text-main: #1e293b;       /* Teks utama abu-abu tua/gelap agar kontras */
+    --text-muted: #64748b;      /* Teks keterangan abu-abu sedang */
+    --accent-blue: #0284c7;     /* Biru profesional untuk aksen tombol/slider */
+}
+
+body { 
+    background-color: var(--bg-primary); 
+    color: var(--text-main); 
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Komponen Navigasi Panel Kiri */
+.sidebar { 
+    background-color: var(--bg-secondary); 
+    min-height: 100vh; 
+    border-right: 1px solid var(--border-color); 
+    padding-top: 30px; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    z-index: 1000;
+}
+
+.sidebar-brand { 
+    font-size: 1.2rem; 
+    letter-spacing: 1px; 
+    color: var(--accent-blue); 
+    font-weight: 800; 
+    padding: 0 25px; 
+    margin-bottom: 35px; 
+}
+
+.sidebar a { 
+    color: var(--text-muted); 
+    text-decoration: none; 
+    display: block; 
+    padding: 14px 25px; 
+    font-weight: 600; 
+    font-size: 0.95rem; 
+    border-radius: 8px; 
+    margin: 4px 12px; 
+    transition: 0.2s all ease-in-out; 
+}
+
+.sidebar a:hover { 
+    background-color: #e2e8f0; /* Efek hover abu-abu tipis */
+    color: var(--accent-blue); 
+}
+
+/* Komponen Konten Utama (Kanan) */
+.main-content {
+    margin-left: 260px; 
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* Komponen Penampung Data / Cards */
+.metric-box { 
+    background-color: var(--bg-secondary); 
+    border-radius: 12px; 
+    padding: 22px; 
+    border: 1px solid var(--border-color); 
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+.chart-box { 
+    background-color: var(--bg-secondary); 
+    border-radius: 12px; 
+    padding: 20px; 
+    border: 1px solid var(--border-color); 
+    min-height: 400px; 
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+.custom-card-title { 
+    font-size: 0.8rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    color: var(--text-muted); 
+    font-weight: 700; 
+}
+
+/* Penyesuaian teks putih bawaan bootstrap agar kontras di latar terang */
+.text-white {
+    color: var(--text-main) !important;
+}
+
+input[type="range"] {
+    accent-color: var(--accent-blue);
+    margin-top: 8px;
+}
+
+/* Ganti warna background drop-down select */
+.form-select.bg-dark {
+    background-color: #ffffff !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+/* --- PERBAIKAN KONTRAS TEKS UNTUK TEMA TERANG --- */
+
+/* Memastikan angka slider (gr, %, mnt) terlihat dengan warna biru/abu tua */
+.text-info.fw-bold, #lbl-p { color: #0284c7 !important; }
+.text-warning.fw-bold, #lbl-m { color: #b45309 !important; } /* Cokelat keemasan agar kontras */
+.text-danger.fw-bold, #lbl-w { color: #dc2626 !important; }
+
+/* Memastikan angka jumlah berita (misal: 68 Berita) terlihat jelas */
+#lbl-total-prov, .text-white-50 {
+    color: var(--text-main) !important;
+}
+
+/* Memperbaiki warna kotak badge total rekor kasus di halaman auditor */
+.badge.bg-dark {
+    background-color: #e2e8f0 !important; /* Mengubah background hitam menjadi abu-abu semen */
+    border-color: var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+/* Memastikan teks deskripsi fitur prediktor logistik tidak hilang */
+.metric-box label {
+    color: var(--text-main) !important;
+}
+.text-muted {
+    color: var(--text-muted) !important;
+}
